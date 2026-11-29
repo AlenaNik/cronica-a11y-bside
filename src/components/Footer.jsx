@@ -10,7 +10,7 @@ const cols = {
 
 export default function Footer() {
   return (
-    <div className="footer">
+    <footer className="footer">
       <div className="footer-logo">La Crónica Diaria</div>
       <div className="footer-cols">
         {Object.entries(cols).map(([title, links]) => (
@@ -23,14 +23,14 @@ export default function Footer() {
         ))}
       </div>
       <div className="footer-social">
-        <a href="https://example.com" target="_blank"><img src={asset('s1')} /></a>
-        <a href="https://example.com" target="_blank"><img src={asset('s2')} /></a>
-        <a href="https://example.com" target="_blank"><img src={asset('s3')} /></a>
-        <a href="https://example.com" target="_blank"><img src={asset('s4')} /></a>
+        <a href="mailto:redaccion@example.com"><img src={asset('s1')} alt="Correo electrónico de La Crónica Diaria (se abre en una pestaña nueva)" /></a>
+        <a href="https://example.com/rss" target="_blank"><img src={asset('s2')} alt="RSS de La Crónica Diaria (se abre en una pestaña nueva)" /></a>
+        <a href="https://example.com/instagram" target="_blank"><img src={asset('s3')} alt="Instagram de La Crónica Diaria (se abre en una pestaña nueva)" /></a>
+        <a href="https://example.com/video" target="_blank"><img src={asset('s4')} alt="Vídeos de La Crónica Diaria (se abre en una pestaña nueva)" /></a>
       </div>
       <div className="footer-bottom">
-        © 2026 La Crónica Diaria (medio ficticio) · <a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a> · <a href="#">Accesibilidad</a> · Para más información sobre nuestras condiciones <a href="#">haz clic aquí</a>.
+        © 2026 La Crónica Diaria (medio ficticio) · <a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a> · <a href="#">Accesibilidad</a> · Para más información, <a href="#">consulta nuestras condiciones de uso</a>.
       </div>
-    </div>
+    </footer>
   )
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { photo } from '../data/articles.js'
 
 const promoImages = {
@@ -19,34 +19,59 @@ const sections = {
   'Juegos': ['Crucigrama', 'Sudoku', 'Palabras'],
 }
 
+const names = Object.keys(sections)
+
 export default function NavBar() {
-  const [hovered, setHovered] = useState(null)
+  // Sección desplegada (o null). Se abre con el ratón (al pasar) o con el teclado (Intro/Espacio).
+  const [open, setOpen] = useState(null)
+
+  // Si el foco sale de la barra de navegación, se cierra el menú
+  const onBlur = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setOpen(null)
+  }
+
+  // Esc cierra el menú desplegado
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape') setOpen(null)
+  }
+
+  const menuId = (name) => 'menu-' + names.indexOf(name)
 
   return (
-    <div className="navbar" onMouseLeave={() => setHovered(null)}>
+    <nav className="navbar" aria-label="Secciones" onMouseLeave={() => setOpen(null)} onBlur={onBlur} onKeyDown={onKeyDown}>
       <div className="navbar-inner">
-        {Object.keys(sections).map((name) => (
-          <span key={name} className="nav-item" onMouseEnter={() => setHovered(name)}>
-            {name}
-            <span className="nav-caret">▾</span>
-          </span>
+        {/* El panel de cada sección va justo después de su botón, para que Tab siga el orden lógico */}
+        {names.map((name) => (
+          <Fragment key={name}>
+            <button
+              type="button"
+              className="nav-item"
+              aria-expanded={open === name}
+              aria-controls={open === name ? menuId(name) : undefined}
+              onMouseEnter={() => setOpen(name)}
+              onClick={() => setOpen(open === name ? null : name)}
+            >
+              {name}
+              <span className="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            {open === name && (
+              <div className="mega-menu" id={menuId(name)}>
+                <div className="mega-col">
+                  <div className="mega-title">{name}</div>
+                  {sections[name].map((s) => (
+                    <a className="mega-link" key={s} href="#">{s}</a>
+                  ))}
+                </div>
+                <div className="mega-col mega-promo">
+                  <img src={photo(promoImages[name], 280, 160)} alt="" />
+                  <div className="mega-promo-text">Lo más destacado de {name} esta semana</div>
+                </div>
+              </div>
+            )}
+          </Fragment>
         ))}
-        <span className="nav-item nav-contact" onClick={() => (window.location.hash = '#/contacto')}>Contacto</span>
+        <a className="nav-item nav-contact" href="#/contacto">Contacto</a>
       </div>
-      {hovered && (
-        <div className="mega-menu">
-          <div className="mega-col">
-            <div className="mega-title">{hovered}</div>
-            {sections[hovered].map((s) => (
-              <span className="mega-link" key={s}>{s}</span>
-            ))}
-          </div>
-          <div className="mega-col mega-promo">
-            <img src={photo(promoImages[hovered], 280, 160)} />
-            <div className="mega-promo-text">Lo más destacado de {hovered} esta semana</div>
-          </div>
-        </div>
-      )}
-    </div>
+    </nav>
   )
 }

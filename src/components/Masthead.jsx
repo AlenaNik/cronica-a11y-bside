@@ -8,11 +8,9 @@ export default function Masthead() {
         <div className="date-main">{today}</div>
         <div className="date-sub">Edición impresa de hoy</div>
       </div>
-      <div className="masthead-logo" onClick={() => (window.location.hash = '#/')}>
-        La Crónica Diaria
-      </div>
+      <a className="masthead-logo" href="#/">La Crónica Diaria</a>
       <div className="masthead-side masthead-weather">
-        <img src={asset('sol')} className="weather-icon" />
+        <img src={asset('sol')} className="weather-icon" alt="" />
         <span className="weather-temp">18°C</span>
         <span className="weather-range">21° / 12°</span>
       </div>

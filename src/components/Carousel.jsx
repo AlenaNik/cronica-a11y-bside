@@ -1,24 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { carousel } from '../data/articles.js'
 
+// El carrusel no avanza solo: la persona elige la foto con las flechas o los puntos
 export default function Carousel() {
   const [i, setI] = useState(0)
-
-  useEffect(() => {
-    const t = setInterval(() => setI((p) => (p + 1) % carousel.length), 3500)
-    return () => clearInterval(t)
-  }, [])
 
   const item = carousel[i]
   return (
     <div className="carousel">
-      <img src={item.image} alt="foto" />
+      <img src={item.image} alt={item.alt} />
       <div className="carousel-caption">{item.title}</div>
-      <div className="carousel-arrow left" onClick={() => setI((i - 1 + carousel.length) % carousel.length)}>‹</div>
-      <div className="carousel-arrow right" onClick={() => setI((i + 1) % carousel.length)}>›</div>
+      <button type="button" className="carousel-arrow left" aria-label="Foto anterior" onClick={() => setI((i - 1 + carousel.length) % carousel.length)}>‹</button>
+      <button type="button" className="carousel-arrow right" aria-label="Foto siguiente" onClick={() => setI((i + 1) % carousel.length)}>›</button>
       <div className="carousel-dots">
         {carousel.map((c, idx) => (
-          <span key={c.id} className={'dot' + (idx === i ? ' active' : '')} onClick={() => setI(idx)} />
+          <button type="button" key={c.id} className={'dot' + (idx === i ? ' active' : '')} aria-label={'Ver foto ' + (idx + 1)} aria-current={idx === i ? 'true' : undefined} onClick={() => setI(idx)} />
         ))}
       </div>
     </div>
