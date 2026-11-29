@@ -34,13 +34,26 @@ export default function App() {
     page = <Home />
   }
 
+  // Salta al contenido principal sin cambiar la ruta (la web enruta con el hash)
+  const saltar = (e) => {
+    e.preventDefault()
+    const main = document.getElementById('contenido')
+    if (main) {
+      main.focus()
+      main.scrollIntoView()
+    }
+  }
+
   return (
     <div className="app">
-      <TopBar />
-      <Masthead />
-      <NavBar />
-      <Ticker />
-      <div className="content">{page}</div>
+      <a href="#contenido" className="skip-link" onClick={saltar}>Saltar al contenido</a>
+      <header>
+        <TopBar />
+        <Masthead />
+        <NavBar />
+        <Ticker />
+      </header>
+      <main id="contenido" tabIndex={-1} className="content">{page}</main>
       <Footer />
       <NewsletterPopup />
       <CookieBanner />
